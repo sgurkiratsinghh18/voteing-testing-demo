@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: st-josephs-election-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_ID
+        value: demo-admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: VOTER_HASH_SECRET
+        generateValue: true
+      - key: HOST
+        value: 0.0.0.0

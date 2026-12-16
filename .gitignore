@@ -1,0 +1,6 @@
+.env
+data.json
+data.json.tmp
+__pycache__/
+*.pyc
+admin-credentials.txt
